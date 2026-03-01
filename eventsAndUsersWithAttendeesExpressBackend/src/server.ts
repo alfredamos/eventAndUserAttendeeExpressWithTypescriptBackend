@@ -2,6 +2,10 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import authRoute from "./routes/auth.route";
+import notFoundRouteMiddleware from "./middlewares/notFoundRoute.middleware";
+import globalErrorHandlerMiddleware from "./middlewares/globalErrorHandler.middleware";
+import {authenticationMiddleware} from "./middlewares/authentication.middleware";
 
 dotenv.config();
 
@@ -27,6 +31,16 @@ app.use(express.urlencoded({ extended: false }));
 
 //----> Allow json
 app.use(express.json());
+
+//----> Authenticate user.
+app.use(authenticationMiddleware);
+
+//----> Auth routes.
+app.use("/api/auth", authRoute);
+
+//----> Not found routes and error middleware.
+app.use(notFoundRouteMiddleware);
+app.use(globalErrorHandlerMiddleware);
 
 
 //----> Listening port.
