@@ -6,6 +6,8 @@ import authRoute from "./routes/auth.route";
 import notFoundRouteMiddleware from "./middlewares/notFoundRoute.middleware";
 import globalErrorHandlerMiddleware from "./middlewares/globalErrorHandler.middleware";
 import {authenticationMiddleware} from "./middlewares/authentication.middleware";
+import tokenRoute from "./routes/token.route";
+import eventRoute from "./routes/event.route";
 
 dotenv.config();
 
@@ -38,10 +40,15 @@ app.use(authenticationMiddleware);
 //----> Auth routes.
 app.use("/api/auth", authRoute);
 
+//----> Event routes.
+app.use("/api/events", eventRoute);
+
+//----> Token routes.
+app.use("/api/tokens", tokenRoute);
+
 //----> Not found routes and error middleware.
 app.use(notFoundRouteMiddleware);
 app.use(globalErrorHandlerMiddleware);
-
 
 //----> Listening port.
 app.listen(Port, () => console.log(`App is listening on ${Port}...`));

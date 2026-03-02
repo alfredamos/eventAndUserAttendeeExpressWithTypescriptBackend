@@ -20,7 +20,7 @@ router.route("/edit-profile")
     .patch(editUserValidationMiddleware, AuthController.editUserProfile);
 
 //----> Get current user end-point.
-router.route("/current-user")
+router.route("/me")
     .get(AuthController.getCurrentUser);
 
 //----> Login user end-point.

@@ -1,7 +1,7 @@
 import {Request, Response} from "express";
 import {fromUserToUserDto, UserDto} from "../dto/user.dto";
 import {Session} from "../models/session.model";
-import {AuthServiceInt} from "../repo/auth.repo";
+import {IAuthService} from "../repo/auth.repo";
 import {ResponseMessage} from "../utils/responseMessage.util";
 import {
     ChangeUserPassword,
@@ -19,10 +19,12 @@ import {fromEditUserToUser} from "../dto/fromEditUserToUser.dto";
 import {TokenJwt} from "../models/TokenJwt.model";
 import {Role, TokenType} from "../generated/prisma/enums";
 import {AuthParam} from "../utils/authParam.util";
-import {TokenObj} from "../models/tokenObj";
 import {tokenService} from "./token.service";
+import {Token} from "../generated/prisma/client";
+import { v4 as uuidv4 } from "uuid";
+import {fromSignupUserToUser} from "../dto/fromSignupUserToUser";
 
-class AuthService implements AuthServiceInt {
+class AuthService implements IAuthService {
     async changeUserPassword(request: ChangeUserPassword): Promise<ResponseMessage> {
         //----> Check for password match.
         if (this.isPasswordNotMatch(request.newPassword, request.confirmPassword)){
@@ -162,11 +164,10 @@ class AuthService implements AuthServiceInt {
             throw catchError(StatusCodes.BAD_REQUEST, 'User already exists.');
         }
 
-        //----> Hash the password.
-        const hashedPassword = await bcrypt.hash(request.password, bcrypt.genSaltSync(12));
-
-        //----> Save the new user in db.
-        await prisma.user.create({data: {...request, password: hashedPassword, role: Role.User}});
+        //----> Hash the password and Save the new user in db.
+        request.password = await bcrypt.hash(request.password, bcrypt.genSaltSync(12));
+        const newUser = fromSignupUserToUser(request);
+        await prisma.user.create({data: {...newUser}});
 
         //----> Send back the response.
         return new ResponseMessage('Signup is successfully.', 'success', StatusCodes.OK)
@@ -218,7 +219,7 @@ class AuthService implements AuthServiceInt {
         }
 
         //----> Decode the token.
-        const tokenJwt = jwt.verify(token, process.env.JWT_SECRET as string) as TokenJwt;
+        const tokenJwt = jwt.verify(token, process.env.JWT_TOKEN_KEY as string) as TokenJwt;
 
         //----> Check for null token.
         if (!tokenJwt){
@@ -230,28 +231,20 @@ class AuthService implements AuthServiceInt {
     }
 
     private async generateTokensAndStoreInCookies(tokenJwt: TokenJwt, res: Response) {
-        //----> Initialize token object.
-        const tokenObj = new TokenObj();
-        tokenObj.userId = tokenJwt.id;
-
         //----> Revoke all valid token objects in db.
         await tokenService.revokeValidTokensByUserId(tokenJwt.id);
 
         //----> Generate an access token and store it in a cookie.
         const accessToken = await this.generateAccessToken(tokenJwt.id, tokenJwt.name, tokenJwt.email, tokenJwt.role, AuthParam.accessTokenExpiresIn);
         this.setCookie(res, AuthParam.accessTokenName, accessToken, AuthParam.accessTokenPath, AuthParam.accessTokenExpiresIn);
-        tokenObj.accessToken = accessToken;
 
         //----> Generate a refresh token and store it in a cookie.
         const refreshToken = await this.generateRefreshToken(tokenJwt.id, tokenJwt.name, tokenJwt.email, tokenJwt.role, AuthParam.refreshTokenExpiresIn);
         this.setCookie(res, AuthParam.refreshTokenName, refreshToken, AuthParam.refreshTokenPath, AuthParam.refreshTokenExpiresIn);
-        tokenObj.refreshToken = refreshToken;
 
         //----> Save the new token object in db.
-        tokenObj.expired = false;
-        tokenObj.revoked = false;
-        tokenObj.tokenType = TokenType.Bearer;
-        await prisma.token.create({data: tokenObj});
+        const tokenObj = this.makeTokenObject(accessToken, refreshToken, tokenJwt.id);
+        await tokenService.createToken(tokenObj);
 
         //----> Make a session object and send back the session.
         return this.makeSession(tokenJwt, accessToken);
@@ -271,7 +264,7 @@ class AuthService implements AuthServiceInt {
 
     private async generateToken(id: string, name: string, email: string, role: Role, expiresIn: number)  {
         //----> Generate JWT token.
-        const token = jwt.sign({id, name, email, role}, process.env.JWT_SECRET as string, {expiresIn});
+        const token = jwt.sign({id, name, email, role}, process.env.JWT_TOKEN_KEY as string, {expiresIn});
 
         //----> Check for null token.
         if (!token){
@@ -314,6 +307,20 @@ class AuthService implements AuthServiceInt {
             accessToken: "",
             isAdmin: false,
             isLoggedIn: false
+        }
+    }
+
+    private makeTokenObject(accessToken: string, refreshToken: string, userId: string): Token{
+        return {
+            id: uuidv4(),
+            accessToken,
+            refreshToken,
+            tokenType: TokenType.Bearer,
+            revoked: false,
+            expired: false,
+            userId,
+            createdAt: new Date(),
+            updatedAt: new Date()
         }
     }
 

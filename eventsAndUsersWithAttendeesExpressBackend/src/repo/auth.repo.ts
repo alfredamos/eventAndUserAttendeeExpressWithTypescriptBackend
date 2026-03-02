@@ -10,7 +10,7 @@ import {UserDto} from "../dto/user.dto";
 import {Request, Response} from "express";
 import {Session} from "../models/session.model";
 
-export interface AuthServiceInt{
+export interface IAuthService {
     changeUserPassword(changePassword: ChangeUserPassword): Promise<ResponseMessage>;
     changeUserRole(changeRole: ChangeUserRole, req: Request): Promise<ResponseMessage>;
     editUserProfile(editProfile: EditUserProfile): Promise<ResponseMessage>;

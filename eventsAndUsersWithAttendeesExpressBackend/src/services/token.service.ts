@@ -1,11 +1,11 @@
-import { Token } from "../generated/prisma/client";
-import {TokenRepoInt} from "../repo/token.repo";
+import { Token, Prisma } from "../generated/prisma/client";
+import {ITokenService} from "../repo/token.repo";
 import {prisma} from "../db/prisma";
 import catchError from "http-errors";
 import {StatusCodes} from "http-status-codes";
 
-class TokenService implements TokenRepoInt {
-    async createToken(token: Token): Promise<void> {
+class TokenService implements ITokenService {
+    async createToken(token: Token) {
         const tokenObj = await prisma.token.create({data: token});
 
         //----> Check for null token object.
@@ -35,13 +35,14 @@ class TokenService implements TokenRepoInt {
     }
 
     async revokeValidTokensByUserId(userId: string): Promise<void> {
+        console.log("revokeValidTokensByUserId, userId : ", userId);
         //----> Revoke all valid token objects in db.
-        const updated = await prisma.token.updateMany({where: {userId, revoked: false, expired: false}, data: {revoked: true, expired: true}});
+        await prisma.token.updateMany({where: {userId, revoked: false, expired: false}, data: {revoked: true, expired: true}});
 
-        //----> Check for null count.
-        if (!updated.count || updated.count === 0){
-            throw catchError(StatusCodes.NOT_FOUND, 'Invalid tokens cannot be revoked.');
-        }
+        // //----> Check for null count.
+        // if (!updated.count || updated.count === 0){
+        //     throw catchError(StatusCodes.NOT_FOUND, 'Invalid tokens cannot be revoked.');
+        // }
     }
 
 }
