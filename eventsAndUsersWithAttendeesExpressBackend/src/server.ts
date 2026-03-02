@@ -8,6 +8,7 @@ import globalErrorHandlerMiddleware from "./middlewares/globalErrorHandler.middl
 import {authenticationMiddleware} from "./middlewares/authentication.middleware";
 import tokenRoute from "./routes/token.route";
 import eventRoute from "./routes/event.route";
+import attendeeRoute from "./routes/attendee.route";
 
 dotenv.config();
 
@@ -36,6 +37,9 @@ app.use(express.json());
 
 //----> Authenticate user.
 app.use(authenticationMiddleware);
+
+//----> Attendees routes.
+app.use("/api/attendees", attendeeRoute);
 
 //----> Auth routes.
 app.use("/api/auth", authRoute);
