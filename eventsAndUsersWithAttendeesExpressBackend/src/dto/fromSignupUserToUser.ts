@@ -1,4 +1,4 @@
-import {EditUserProfile, SignupUser} from "../validations/auth.validation";
+import {SignupUser} from "../validations/auth.validation";
 import {Prisma} from "../generated/prisma/client";
 import {Role} from "../generated/prisma/enums";
 
