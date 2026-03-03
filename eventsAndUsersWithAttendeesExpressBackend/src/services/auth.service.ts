@@ -55,7 +55,7 @@ class AuthService implements IAuthService {
         const session = this.getSession(req);
 
         //----> Check for admin role.
-        if (session.role !== Role.Admin){
+        if (!session.isAdmin){
             throw catchError(StatusCodes.FORBIDDEN, 'You are not authorized to perform this action.');
         }
 

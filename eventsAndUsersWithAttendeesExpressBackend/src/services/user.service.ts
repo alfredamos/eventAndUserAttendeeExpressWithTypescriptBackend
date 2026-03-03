@@ -22,7 +22,7 @@ class UserService implements IUserService {
     }
 
     async getAllUsers(): Promise<UserDto[]> {
-        //----> Fetch all users from database.
+        //----> Fetch all users from a database.
         const users = await prisma.user.findMany();
 
         //----> Return users.
