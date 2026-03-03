@@ -9,7 +9,7 @@ class UserController {
 
     deleteUserById = async (req: Request, res: Response) => {
         //----> Retrieve the userId from the request params.
-        const id = req.params.id;
+        const id = req.params.id as string;
 
         //----> Delete the user from the database.
         await this.iUserService.deleteUserById(id);
@@ -28,7 +28,7 @@ class UserController {
 
     getUserById = async (req: Request, res: Response) => {
         //----> Retrieve the userId from the request params.
-        const id = req.params.id;
+        const id = req.params.id as string;
 
         //----> Fetch the user from the database.
         const user = await this.iUserService.getUserById(id);

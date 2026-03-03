@@ -21,7 +21,7 @@ class EventController {
 
     deleteEventById= async (req: Request, res: Response)=>{
         //----> Get the event id from the request parameters.
-        const eventId = req.params.id;
+        const eventId = req.params.id as string;
 
         //----> Delete the event from the database.
         const response = await this.iEventService.deleteEventById(eventId);
@@ -32,7 +32,7 @@ class EventController {
 
     editEventById = async (req: Request, res: Response) => {
         //----> Get the event id from the request parameters.
-        const eventId = req.params.id;
+        const eventId = req.params.id as string;
 
         //----> Get the updated event data from the request body.
         const eventData = req.body as Event;
@@ -54,7 +54,7 @@ class EventController {
 
     getEventById = async (req: Request, res: Response) => {
         //----> Get the event id from param.
-        const eventId = req.params.id;
+        const eventId = req.params.id as string;
 
         //----> Get the event from the database.
         const event = await this.iEventService.getEventById(eventId);

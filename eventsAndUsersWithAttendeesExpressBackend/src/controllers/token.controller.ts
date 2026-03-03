@@ -16,7 +16,7 @@ class TokenController {
 
     deleteInvalidTokensByUserId = async (req: Request, res: Response) => {
         //----> Retrieve the userId from the request parameters.
-        const userId = req.params.userId;
+        const userId = req.params.userId as string;
 
         //----> Delete all invalid tokens for the specified userId.
         await this.iTokenService.deleteInvalidTokensByUserId(userId);

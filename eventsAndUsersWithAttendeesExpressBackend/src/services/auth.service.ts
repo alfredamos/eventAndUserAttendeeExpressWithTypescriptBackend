@@ -13,7 +13,6 @@ import {
 import * as bcrypt from "bcryptjs";
 import * as jwt from "jsonwebtoken";
 import {StatusCodes} from "http-status-codes";
-import catchError from "http-errors"
 import {prisma} from "../db/prisma";
 import {fromEditUserToUser} from "../dto/fromEditUserToUser.dto";
 import {TokenJwt} from "../models/TokenJwt.model";
@@ -23,6 +22,7 @@ import {tokenService} from "./token.service";
 import {Token} from "../generated/prisma/client";
 import { v4 as uuidv4 } from "uuid";
 import {fromSignupUserToUser} from "../dto/fromSignupUserToUser";
+import catchError from "http-errors";
 
 class AuthService implements IAuthService {
     async changeUserPassword(request: ChangeUserPassword): Promise<ResponseMessage> {

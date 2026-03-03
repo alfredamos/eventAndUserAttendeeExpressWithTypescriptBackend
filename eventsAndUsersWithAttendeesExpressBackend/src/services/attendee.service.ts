@@ -1,9 +1,9 @@
 import { Status } from "../generated/prisma/enums";
 import {IAttendeeService} from "../repo/attendee.repo";
 import {prisma} from "../db/prisma";
-import catchError from "http-errors"
 import {StatusCodes} from "http-status-codes";
 import {AttendeeRequest, AttendeeResponse, toAttendeeResponse, toAttendeeResponses} from "../dto/attendeeRequest.dto";
+import catchError from "http-errors";
 
 class AttendeeService implements IAttendeeService {
     async createAttendee(request: AttendeeRequest): Promise<AttendeeResponse> {

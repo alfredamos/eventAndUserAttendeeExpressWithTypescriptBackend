@@ -4,8 +4,8 @@ import { EventCreateInput } from "../generated/prisma/models";
 import {IEventService} from "../repo/event.repo";
 import {ResponseMessage} from "../utils/responseMessage.util";
 import {prisma} from "../db/prisma";
-import catchError from "http-errors";
 import {StatusCodes} from "http-status-codes";
+import catchError from "http-errors";
 
 class EventService implements IEventService {
     async createEvent(event: EventCreateInput): Promise<EventDto> {

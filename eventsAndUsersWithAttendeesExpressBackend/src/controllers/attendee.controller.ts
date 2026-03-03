@@ -4,6 +4,7 @@ import {attendeeService} from "../services/attendee.service";
 import {StatusCodes} from "http-status-codes";
 import {Status} from "../generated/prisma/enums";
 import {IAttendeeService} from "../repo/attendee.repo";
+import {capitalizeFirstLetter} from "../utils/capitalizeFirstLetter.util";
 
 class AttendeeController {
     constructor(public iAttendeeService: IAttendeeService) {}
@@ -22,8 +23,8 @@ class AttendeeController {
 
     deleteAttendeeById = async (req: Request, res: Response) => {
         //----> Get the attendeeId from the request parameters.
-        const eventId = req.params.eventId;
-        const userId = req.params.userId;
+        const eventId = req.params.eventId as string;
+        const userId = req.params.userId as string;
 
         //----> Delete the attendee with the giving eventId and userId.
         await this.iAttendeeService.deleteAttendeeById(eventId, userId);
@@ -35,8 +36,8 @@ class AttendeeController {
 
     editAttendeeById = async (req: Request, res: Response) => {
         //----> Get the attendeeId from the request parameters.
-        const eventId = req.params.eventId;
-        const userId = req.params.userId;
+        const eventId = req.params.eventId as string;
+        const userId = req.params.userId as string;
 
         //----> Get the updated attendee data from the request body.
         const attendeeRequest = req.body as AttendeeRequest;
@@ -50,8 +51,8 @@ class AttendeeController {
 
     getAttendeeById = async (req: Request, res: Response) => {
         //----> Get the attendeeId from the request parameters.
-        const eventId = req.params.eventId;
-        const userId = req.params.userId;
+        const eventId = req.params.eventId as string;
+        const userId = req.params.userId as string;
 
         //----> Get the attendee with the giving eventId and userId.
         const attendee = await this.iAttendeeService.getAttendeeById(eventId, userId);
@@ -70,8 +71,8 @@ class AttendeeController {
 
     getAttendeesByEventIdAndUserId = async (req: Request, res: Response) => {
         //----> Get the eventId from the request parameters.
-        const eventId = req.params.eventId;
-        const userId = req.params.userId;
+        const eventId = req.params.eventId as string;
+        const userId = req.params.userId as string;
 
         //----> Get the attendee with the giving eventId and userId.
         const attendee = await this.iAttendeeService.getAttendeesByEventIdAndUserId(eventId, userId);
@@ -82,7 +83,9 @@ class AttendeeController {
 
     getAttendeesByEventId = async (req: Request, res: Response) => {
         //----> Get the eventId from the request parameters.
-        const eventId = req.params.eventId;
+        const eventId = req.params.eventId as string;
+
+        console.log("In get-attendees-by-event-id", eventId);
 
         //----> Get the attendees with the giving eventId.
         const attendees = await this.iAttendeeService.getAttendeesByEventId(eventId);
@@ -93,7 +96,7 @@ class AttendeeController {
 
     getAttendeesByStatus = async (req: Request, res: Response) => {
         //----> Get the status from the request parameters.
-        const status = req.params.status;
+        const status = capitalizeFirstLetter(req.params.status as string);
         const attendeeStatus = status as Status;
 
         //----> Get the attendees with the giving status.
@@ -105,7 +108,7 @@ class AttendeeController {
 
     getAttendeesByUserId = async (req: Request, res: Response) => {
         //----> Get the userId from the request parameters.
-        const userId = req.params.userId;
+        const userId = req.params.userId as string;
 
         //----> Get the attendees with the giving userId.
         const attendees = await this.iAttendeeService.getAttendeesByUserId(userId);

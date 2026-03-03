@@ -10,16 +10,6 @@ router.route("/")
     .post(AttendeeController.createAttendee)
     .get(adminAuthorizationMiddleware, AttendeeController.getAllAttendees);
 
-//----> Delete, get and patch an attendee end-points.
-router.route("/:eventId/:userId")
-    .delete(ownerCheckMiddlewareByUserId, AttendeeController.deleteAttendeeById)
-    .get(ownerCheckMiddlewareByUserId, AttendeeController.getAttendeeById)
-    .patch(ownerCheckMiddlewareByUserId, AttendeeController.editAttendeeById)
-
-//----> Get attendees by event-id and user-id end-point.
-router.route("/:eventId/event-by-id-and-user-by-id/:userId")
-    .get(adminAuthorizationMiddleware, AttendeeController.getAttendeesByEventIdAndUserId);
-
 //----> Get attendees by event-id end-point.
 router.route("/by-event-id/:eventId")
     .get(adminAuthorizationMiddleware, AttendeeController.getAttendeesByEventId);
@@ -31,5 +21,15 @@ router.route("/by-user-id/:userId")
 //----> Get attendees by status end-point.
 router.route("/by-status/:status")
     .get(adminAuthorizationMiddleware, AttendeeController.getAttendeesByStatus);
+
+//----> Get attendees by event-id and user-id end-point.
+router.route("/:eventId/event-by-id-and-user-by-id/:userId")
+    .get(adminAuthorizationMiddleware, AttendeeController.getAttendeesByEventIdAndUserId);
+
+//----> Delete, get and patch an attendee end-points.
+router.route("/:eventId/:userId")
+    .delete(ownerCheckMiddlewareByUserId, AttendeeController.deleteAttendeeById)
+    .get(ownerCheckMiddlewareByUserId, AttendeeController.getAttendeeById)
+    .patch(ownerCheckMiddlewareByUserId, AttendeeController.editAttendeeById)
 
 export default router

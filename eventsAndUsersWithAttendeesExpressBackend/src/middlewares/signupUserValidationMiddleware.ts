@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import {LoginUser, loginUserSchema, SignupUser, signupUserSchema} from "../validations/auth.validation";
+import {SignupUser, signupUserSchema} from "../validations/auth.validation";
 import {validateWithZodSchema} from "../validations/zodSchema.validation";
 import {StatusCodes} from "http-status-codes";
 import catchError from "http-errors";

@@ -1,8 +1,8 @@
 import {fromUserToUserDto, UserDto} from "../dto/user.dto";
 import {IUserService} from "../repo/user.repo";
 import {prisma} from "../db/prisma";
-import catchError from "http-errors";
 import {StatusCodes} from "http-status-codes";
+import catchError from "http-errors";
 
 class UserService implements IUserService {
     async deleteUserById(id: string): Promise<void> {

@@ -1,8 +1,8 @@
-import { Token, Prisma } from "../generated/prisma/client";
+import { Token} from "../generated/prisma/client";
 import {ITokenService} from "../repo/token.repo";
 import {prisma} from "../db/prisma";
-import catchError from "http-errors";
 import {StatusCodes} from "http-status-codes";
+import catchError from "http-errors";
 
 class TokenService implements ITokenService {
     async createToken(token: Token) {
@@ -39,10 +39,6 @@ class TokenService implements ITokenService {
         //----> Revoke all valid token objects in db.
         await prisma.token.updateMany({where: {userId, revoked: false, expired: false}, data: {revoked: true, expired: true}});
 
-        // //----> Check for null count.
-        // if (!updated.count || updated.count === 0){
-        //     throw catchError(StatusCodes.NOT_FOUND, 'Invalid tokens cannot be revoked.');
-        // }
     }
 
 }

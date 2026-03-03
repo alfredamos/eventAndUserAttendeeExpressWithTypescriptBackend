@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import {authService} from "../services/auth.service";
 import {StatusCodes} from "http-status-codes";
+import catchError from "http-errors";
 
 export function ownerCheckMiddlewareById(req: Request, res: Response, next: NextFunction) {
     //----> Get the user session from the request.
@@ -13,7 +14,7 @@ export function ownerCheckMiddlewareById(req: Request, res: Response, next: Next
     const isAdmin = session.isAdmin;
 
     //----> Check if the user is the owner of the resource.
-    if(session?.id !== userId && !isAdmin) return res.status(StatusCodes.FORBIDDEN).json({message: "You are not authorized to perform this action!"});
+    if(session?.id !== userId && !isAdmin) throw catchError(StatusCodes.FORBIDDEN, "You are not authorized to perform this action!");
 
     //----> Proceed to the next middleware.
     return next();

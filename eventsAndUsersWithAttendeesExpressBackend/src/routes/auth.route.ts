@@ -4,6 +4,7 @@ import {authController as AuthController} from "../controllers/auth.controller";
 import {changeUserRoleValidationMiddleware} from "../middlewares/changeUserRoleValidationMiddleware";
 import {editUserValidationMiddleware} from "../middlewares/editUserValidationMiddleware";
 import {signupUserValidationMiddleware} from "../middlewares/signupUserValidationMiddleware";
+import {loginUserValidationMiddleware} from "../middlewares/loginUserValidationMiddleware";
 
 const router = Router();
 
@@ -25,7 +26,7 @@ router.route("/me")
 
 //----> Login user end-point.
 router.route("/login")
-    .post(AuthController.loginUser);
+    .post(loginUserValidationMiddleware, AuthController.loginUser);
 
 //----> Logout user end-point.
 router.route("/logout")
