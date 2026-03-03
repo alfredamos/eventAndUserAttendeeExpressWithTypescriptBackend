@@ -1,6 +1,5 @@
 import { Request, Response, NextFunction } from "express";
 import {authService} from "../services/auth.service";
-import {Role} from "../generated/prisma/enums";
 import {StatusCodes} from "http-status-codes";
 
 export function adminAuthorizationMiddleware(req: Request, res: Response, next: NextFunction) {
