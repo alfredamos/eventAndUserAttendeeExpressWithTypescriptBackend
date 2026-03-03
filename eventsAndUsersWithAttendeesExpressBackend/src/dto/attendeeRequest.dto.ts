@@ -1,4 +1,5 @@
-import {Status} from "../generated/prisma/enums";
+import {Status, Gender} from "../generated/prisma/enums";
+import {Event, User} from "../generated/prisma/client";
 
 export class AttendeeRequest {
     eventId?: string;
@@ -6,8 +7,16 @@ export class AttendeeRequest {
     status?: Status
 }
 
-import {Gender} from "../generated/prisma/enums";
-import {Attendee} from "../generated/prisma/client";
+class Attendee {
+    eventId: string;
+    userId: string;
+    status: Status;
+    event: Event;
+    user: User;
+
+}
+
+
 
 export class AttendeeResponse {
     eventId: string;
@@ -29,15 +38,15 @@ export function toAttendeeResponse(attendee: Attendee): AttendeeResponse {
         eventId: attendee.eventId,
         userId: attendee.userId,
         status: attendee.status,
-        eventName: "",
-        description: "",
-        location: "",
-        date: new Date(),
-        userName: "",
-        userEmail: "",
-        userImage: "",
-        userPhone: "",
-        gender: Gender.Male
+        eventName: attendee.event.name,
+        description: attendee.event.description,
+        location: attendee.event.location,
+        date: attendee.event.date,
+        userName: attendee.user.name,
+        userEmail: attendee.user.email,
+        userImage: attendee.user.image,
+        userPhone: attendee.user.phone,
+        gender: attendee.user.gender
     }
 }
 

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {EventController} from "../controllers/event.controller";
+import {eventController as EventController} from "../controllers/event.controller";
 
 const router = Router();
 

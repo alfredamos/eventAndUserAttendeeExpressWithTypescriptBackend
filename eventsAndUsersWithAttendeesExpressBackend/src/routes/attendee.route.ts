@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {AttendeeController} from "../controllers/attendee.controller";
+import {attendeeController as AttendeeController} from "../controllers/attendee.controller";
 
 const router = Router();
 
@@ -15,19 +15,19 @@ router.route("/:eventId/:userId")
     .patch(AttendeeController.editAttendeeById)
 
 //----> Get attendees by event-id and user-id end-point.
-router.route("/events/:eventId/attendees/:userId")
+router.route("/:eventId/event-by-id-and-user-by-id/:userId")
     .get(AttendeeController.getAttendeesByEventIdAndUserId);
 
 //----> Get attendees by event-id end-point.
-router.route("/attendees/by-event-id/:eventId")
+router.route("/by-event-id/:eventId")
     .get(AttendeeController.getAttendeesByEventId);
 
 //----> Get attendees by user-id end-point.
-router.route("/attendees/by-user-id/:eventId")
+router.route("/by-user-id/:eventId")
     .get(AttendeeController.getAttendeesByUserId);
 
 //----> Get attendees by status end-point.
-router.route("/attendees/by-status/:status")
+router.route("/by-status/:status")
     .get(AttendeeController.getAttendeesByStatus);
 
 export default router

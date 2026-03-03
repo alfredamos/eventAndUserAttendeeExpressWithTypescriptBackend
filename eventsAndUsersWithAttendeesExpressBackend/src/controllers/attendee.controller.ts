@@ -3,34 +3,37 @@ import {AttendeeRequest} from "../dto/attendeeRequest.dto";
 import {attendeeService} from "../services/attendee.service";
 import {StatusCodes} from "http-status-codes";
 import {Status} from "../generated/prisma/enums";
+import {IAttendeeService} from "../repo/attendee.repo";
 
-export class AttendeeController {
-    static async createAttendee(req: Request, res: Response) {
+class AttendeeController {
+    constructor(public iAttendeeService: IAttendeeService) {}
+
+    createAttendee = async (req: Request, res: Response) => {
         //----> Get the eventId from the request body.
         const attendeeRequest = req.body as AttendeeRequest;
 
         //----> Create a new attendee record in the database
-        await attendeeService.createAttendee(attendeeRequest);
+        const attendee = await this.iAttendeeService.createAttendee(attendeeRequest);
 
         //----> Respond with a success message.
-        res.status(StatusCodes.CREATED).json({message: "Attendee created successfully."});
+        res.status(StatusCodes.CREATED).json(attendee);
 
     }
 
-    static async deleteAttendeeById(req: Request, res: Response) {
+    deleteAttendeeById = async (req: Request, res: Response) => {
         //----> Get the attendeeId from the request parameters.
         const eventId = req.params.eventId;
         const userId = req.params.userId;
 
         //----> Delete the attendee with the giving eventId and userId.
-        await attendeeService.deleteAttendee(eventId, userId);
+        await this.iAttendeeService.deleteAttendeeById(eventId, userId);
 
         //----> Respond with a success message.
         res.status(StatusCodes.OK).json({message: "Attendee deleted successfully."});
 
     }
 
-    static async editAttendeeById(req: Request, res: Response) {
+    editAttendeeById = async (req: Request, res: Response) => {
         //----> Get the attendeeId from the request parameters.
         const eventId = req.params.eventId;
         const userId = req.params.userId;
@@ -39,66 +42,77 @@ export class AttendeeController {
         const attendeeRequest = req.body as AttendeeRequest;
 
         //----> Update the attendee with the giving eventId and userId.
-        await attendeeService.editAttendee(eventId, userId, attendeeRequest);
+        await this.iAttendeeService.editAttendeeById(eventId, userId, attendeeRequest);
 
         //----> Respond with a success message.
         res.status(StatusCodes.OK).json({message: "Attendee updated successfully."});
     }
 
-    static async getAttendeeById(req: Request, res: Response) {
+    getAttendeeById = async (req: Request, res: Response) => {
         //----> Get the attendeeId from the request parameters.
         const eventId = req.params.eventId;
         const userId = req.params.userId;
 
         //----> Get the attendee with the giving eventId and userId.
-        const attendee = await attendeeService.getAttendeeById(eventId, userId);
+        const attendee = await this.iAttendeeService.getAttendeeById(eventId, userId);
 
         //----> Respond with the attendee.
         res.status(StatusCodes.OK).json(attendee);
     }
 
-    static async getAllAttendees(req: Request, res: Response) {
+    getAllAttendees = async (_req: Request, res: Response) => {
         //----> Get all attendees from the database.
-        const attendees = await attendeeService.getAllAttendees();
+        const attendees = await this.iAttendeeService.getAllAttendees();
 
         //----> Respond with the attendees.
         res.status(StatusCodes.OK).json(attendees);
     }
 
-    static async getAttendeesByEventIdAndUserId(req: Request, res: Response) {
+    getAttendeesByEventIdAndUserId = async (req: Request, res: Response) => {
         //----> Get the eventId from the request parameters.
         const eventId = req.params.eventId;
         const userId = req.params.userId;
 
         //----> Get the attendee with the giving eventId and userId.
-        const attendee = await attendeeService.getAttendeesByEventIdAndUserId(eventId, userId);
+        const attendee = await this.iAttendeeService.getAttendeesByEventIdAndUserId(eventId, userId);
 
         //----> Respond with the attendee.
         res.status(StatusCodes.OK).json(attendee);
     }
 
-    static async getAttendeesByEventId(req: Request, res: Response) {
+    getAttendeesByEventId = async (req: Request, res: Response) => {
         //----> Get the eventId from the request parameters.
         const eventId = req.params.eventId;
 
         //----> Get the attendees with the giving eventId.
-        const attendees = await attendeeService.getAttendeesByEventId(eventId);
+        const attendees = await this.iAttendeeService.getAttendeesByEventId(eventId);
 
         //----> Respond with the attendees.
         res.status(StatusCodes.OK).json(attendees);
     }
 
-    static async getAttendeesByStatus(req: Request, res: Response) {
+    getAttendeesByStatus = async (req: Request, res: Response) => {
         //----> Get the status from the request parameters.
         const status = req.params.status;
         const attendeeStatus = status as Status;
 
         //----> Get the attendees with the giving status.
-        const attendees = await attendeeService.getAttendeesByStatus(attendeeStatus);
+        const attendees = await this.iAttendeeService.getAttendeesByStatus(attendeeStatus);
 
         //----> Respond with the attendees.
         res.status(StatusCodes.OK).json(attendees);
     }
 
-    static async getAttendeesByUserId() {}
+    getAttendeesByUserId = async (req: Request, res: Response) => {
+        //----> Get the userId from the request parameters.
+        const userId = req.params.userId;
+
+        //----> Get the attendees with the giving userId.
+        const attendees = await this.iAttendeeService.getAttendeesByUserId(userId);
+
+        //----> Respond with the attendees.
+        res.status(StatusCodes.OK).json(attendees);
+    }
 }
+
+export const attendeeController = new AttendeeController(attendeeService);

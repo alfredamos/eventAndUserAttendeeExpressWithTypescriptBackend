@@ -6,15 +6,18 @@ import {StatusCodes} from "http-status-codes";
 import {AttendeeRequest, AttendeeResponse, toAttendeeResponse, toAttendeeResponses} from "../dto/attendeeRequest.dto";
 
 class AttendeeService implements IAttendeeService {
-    async createAttendee(request: AttendeeRequest): Promise<void> {
+    async createAttendee(request: AttendeeRequest): Promise<AttendeeResponse> {
         //----> Insert new-attendee into the attendee table.
-        await prisma.attendee.create({ data: {
+        const attendee = await prisma.attendee.create({ data: {
                 user: { connect: { id: request.userId } },
                 event: { connect: { id: request.eventId } },
-            },})
+            }, include: { user: true, event: true }});
+
+        //----> Send back response.
+        return toAttendeeResponse(attendee);
     }
 
-    async deleteAttendee(eventId: string, userId: string): Promise<void> {
+    async deleteAttendeeById(eventId: string, userId: string): Promise<void> {
         //----> Check if attendee exists.
         await this.getOneAttendee(eventId, userId);
 
@@ -22,7 +25,7 @@ class AttendeeService implements IAttendeeService {
         await prisma.attendee.delete({where: {eventId_userId: {eventId, userId}}});
     }
 
-    async editAttendee(eventId: string, userId: string, attendeeRequest: AttendeeRequest): Promise<void> {
+    async editAttendeeById(eventId: string, userId: string, attendeeRequest: AttendeeRequest): Promise<void> {
         //----> Check if attendee exists.
         await this.getOneAttendee(eventId, userId);
 
@@ -85,7 +88,7 @@ class AttendeeService implements IAttendeeService {
 
     private async getOneAttendee(eventId: string, userId: string){
         //----> Get one attendee from db.
-        const attendee = await prisma.attendee.findFirst({where: {eventId, userId}});
+        const attendee = await prisma.attendee.findFirst({where: {eventId, userId}, include:{ user: true, event: true}});
 
         //----> Check for null attendee.
         if (!attendee){

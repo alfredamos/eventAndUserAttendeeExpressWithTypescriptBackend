@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {TokenController} from "../controllers/token.controller";
+import {tokenController as TokenController} from "../controllers/token.controller";
 
 const router = Router();
 

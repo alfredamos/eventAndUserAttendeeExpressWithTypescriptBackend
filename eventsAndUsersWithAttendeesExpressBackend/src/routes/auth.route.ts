@@ -1,6 +1,6 @@
 import { Router } from "express";
 import {changeUserPasswordValidationMiddleware} from "../middlewares/changeUserPasswordValidationMiddleware";
-import {AuthController} from "../controllers/auth.controller";
+import {authController as AuthController} from "../controllers/auth.controller";
 import {changeUserRoleValidationMiddleware} from "../middlewares/changeUserRoleValidationMiddleware";
 import {editUserValidationMiddleware} from "../middlewares/editUserValidationMiddleware";
 import {signupUserValidationMiddleware} from "../middlewares/signupUserValidationMiddleware";
