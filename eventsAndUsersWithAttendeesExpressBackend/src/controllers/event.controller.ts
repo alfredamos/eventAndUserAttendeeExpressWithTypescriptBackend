@@ -7,6 +7,7 @@ import {IEventService} from "../repo/event.repo";
 
 class EventController {
     constructor(public iEventService: IEventService) {}
+
     createEvent = async (req: Request, res: Response) =>{
         //----> Get the event data from the request body.
         const eventData = req.body as EventCreateInput;

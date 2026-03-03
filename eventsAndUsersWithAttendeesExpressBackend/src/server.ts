@@ -9,6 +9,7 @@ import {authenticationMiddleware} from "./middlewares/authentication.middleware"
 import tokenRoute from "./routes/token.route";
 import eventRoute from "./routes/event.route";
 import attendeeRoute from "./routes/attendee.route";
+import userRoute from "./routes/user.route";
 
 dotenv.config();
 
@@ -49,6 +50,9 @@ app.use("/api/events", eventRoute);
 
 //----> Token routes.
 app.use("/api/tokens", tokenRoute);
+
+//----> User routes.
+app.use("/api/users", userRoute);
 
 //----> Not found routes and error middleware.
 app.use(notFoundRouteMiddleware);
