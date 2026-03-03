@@ -3,7 +3,6 @@ import {IUserService} from "../repo/user.repo";
 import {prisma} from "../db/prisma";
 import catchError from "http-errors";
 import {StatusCodes} from "http-status-codes";
-import {User} from "../generated/prisma/client";
 
 class UserService implements IUserService {
     async deleteUserById(id: string): Promise<void> {
