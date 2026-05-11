@@ -5,6 +5,7 @@ import {prisma} from "../db/prisma.db";
 import catchError from "http-errors";
 import {StatusCodes} from "http-status-codes";
 import {CustomerWithUser} from "../models/customerWithUser.model";
+import {ResponseMessage} from "../utils/responseMessage";
 
 class CustomerService implements ICustomerService {
     async changeCustomerStatus(id: string): Promise<CustomerResponse> {
@@ -15,7 +16,7 @@ class CustomerService implements ICustomerService {
         const active = !customer.active;
 
         //----> Update customer status in db.
-        const customerResp = await prisma.customer.update({where: {id}, data: {...customer, active}, include: {user: true}});
+        const customerResp = await prisma.customer.update({where: {id}, data: {active}, include: {user: true}});
 
         //----> Send back response.
         return toCustomerResponse(customerResp as CustomerWithUser);
@@ -29,15 +30,15 @@ class CustomerService implements ICustomerService {
         return toCustomerResponse(newCustomer as CustomerWithUser);
     }
 
-    async deleteCustomerById(id: string): Promise<CustomerResponse> {
+    async deleteCustomerById(id: string): Promise<ResponseMessage> {
         //----> Check for existence of customer with giving id.
-        await this.getOneCustomer(id);
+        const customer = await this.getOneCustomer(id);
 
         //----> Delete the customer with the giving id.
-        const deletedCustomer = await prisma.customer.delete({where: {id}, include: {user: true}});
+        const deletedCustomer = await prisma.user.delete({where: {id : customer.userId}});
 
         //----> Send back response.
-        return toCustomerResponse(deletedCustomer as CustomerWithUser);
+        return new ResponseMessage("Customer deleted successfully!", "success", StatusCodes.OK);
     }
 
     async editCustomerById(id: string, customer: CustomerUncheckedUpdateInput): Promise<CustomerResponse> {

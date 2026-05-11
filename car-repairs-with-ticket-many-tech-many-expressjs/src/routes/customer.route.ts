@@ -18,13 +18,13 @@ router.route("/:id")
     .get(customerController.getCustomerById)
     .patch(customerController.editCustomerById);
 
-router.route("by-user-id/:userId")
+router.route("/by-user-id/:userId")
     .get(customerController.getCustomerByUserId);
 
-router.route("all/active")
+router.route("/all/active")
     .get(customerController.getActiveCustomers);
 
-router.route("all/inactive")
+router.route("/all/inactive")
     .get(customerController.getInactiveCustomers);
 
 

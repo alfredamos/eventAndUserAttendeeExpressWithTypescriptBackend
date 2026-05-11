@@ -14,7 +14,7 @@ import {validateWithZodSchema} from "../validations/zodShema.validation";
 class CustomerController {
     constructor(private customerService: ICustomerService){}
 
-    async changeCustomerStatus(request: Request, response: Response){
+    changeCustomerStatus = async (request: Request, response: Response)=> {
         //----> Get the customer id from params.
         const id = request.params.id as string;
 
@@ -25,7 +25,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async createCustomer(request: Request, response: Response){
+    createCustomer = async (request: Request, response: Response) => {
         //----> Get the customer payload from the request body.
         const customerToCreate = request.body as CustomerCreate;
 
@@ -39,7 +39,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async deleteCustomerById(request: Request, response: Response){
+    deleteCustomerById = async (request: Request, response: Response)=> {
         //----> Get the customer id from params.
         const id = request.params.id as string;
 
@@ -50,7 +50,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async editCustomerById(request: Request, response: Response){
+    editCustomerById = async (request: Request, response: Response)=> {
         //----> Get the customer id from params.
         const id = request.params.id as string;
 
@@ -67,7 +67,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async getCustomerById(request: Request, response: Response){
+    getCustomerById = async (request: Request, response: Response)=> {
         //----> Get the customer id from params.
         const id = request.params.id as string;
 
@@ -78,7 +78,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async getActiveCustomers(_request: Request, response: Response){
+    getActiveCustomers = async (_request: Request, response: Response)=> {
         //----> Fetch all active customers from the database.
         const result = await this.customerService.getActiveCustomers()
 
@@ -86,7 +86,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async getAllCustomers(request: Request, response: Response){
+    getAllCustomers = async (_request: Request, response: Response)=> {
         //----> Fetch all customers from the database.
         const result = await this.customerService.getAllCustomers()
 
@@ -94,7 +94,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async getCustomerByUserId(request: Request, response: Response){
+    getCustomerByUserId = async (request: Request, response: Response)=> {
         //----> Get the user id from params.
         const userId = request.params.userId as string;
 
@@ -105,7 +105,7 @@ class CustomerController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    async getInactiveCustomers(request: Request, response: Response){
+    getInactiveCustomers = async (_request: Request, response: Response)=> {
         //----> Fetch all inactive customers from the database.
         const result = await this.customerService.getInactiveCustomers()
 

@@ -7,6 +7,7 @@ import errorHandlerMiddleware from "./middlewares/errorHandlerMiddleware";
 import authRoute from "./routes/auth.route";
 import authenticationMiddleware from "./middlewares/authenticationMiddleware";
 import userRoute from "./routes/user.route";
+import customerRoute from "./routes/customer.route";
 
 dotenv.config({override: true, quiet: true});
 
@@ -36,8 +37,10 @@ app.use(express.json());
 //----> Authenticate user.
 app.use(authenticationMiddleware);
 
-// //----> Auth routes.
+//----> Auth routes.
 app.use("/api/auth", authRoute);
+
+app.use("/api/customers", customerRoute)
 
 //----> User routes.
 app.use("/api/users", userRoute)
