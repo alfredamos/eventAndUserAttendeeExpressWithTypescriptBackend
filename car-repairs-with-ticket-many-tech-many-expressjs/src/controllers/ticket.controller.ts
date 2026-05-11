@@ -61,6 +61,14 @@ class TicketController {
         return response.status(StatusCodes.OK).json(fetchedTicket);
     }
 
+    getAllTickets = async (_request: Request, response: Response) => {
+        //----> Fetch all tickets from db.
+        const tickets = await this.ticketService.getAllTickets();
+
+        //----> Return the fetched tickets.
+        return response.status(StatusCodes.OK).json(tickets);
+    }
+
     getTicketsByCustomerId = async (request: Request, response: Response)=> {
         //----> Get the customer id from params.
         const customerId = request.params.customerId as string;
