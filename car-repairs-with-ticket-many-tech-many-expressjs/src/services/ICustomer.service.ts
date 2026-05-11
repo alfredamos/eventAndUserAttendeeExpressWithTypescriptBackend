@@ -1,0 +1,14 @@
+import {CustomerUncheckedCreateInput, CustomerUncheckedUpdateInput} from "../generated/prisma/models/Customer";
+import {CustomerResponse} from "../models/customerResp.model";
+
+export interface ICustomerService {
+    changeCustomerStatus(id: string): Promise<CustomerResponse>;
+    createCustomer(customer: CustomerUncheckedCreateInput): Promise<CustomerResponse>;
+    deleteCustomerById(id: string): Promise<CustomerResponse>;
+    editCustomerById(id: string, customer: CustomerUncheckedUpdateInput): Promise<CustomerResponse>;
+    getCustomerById(id: string): Promise<CustomerResponse>;
+    getActiveCustomers(): Promise<CustomerResponse[]>;
+    getAllCustomers(): Promise<CustomerResponse[]>;
+    getCustomerByUserId(id: string): Promise<CustomerResponse>;
+    getInactiveCustomers(): Promise<CustomerResponse[]>;
+}
