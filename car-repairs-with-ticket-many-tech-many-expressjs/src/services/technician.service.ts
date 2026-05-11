@@ -6,9 +6,6 @@ import {StatusCodes} from "http-status-codes";
 import catchError from "http-errors";
 
 class TechnicianService implements ITechnicianService {
-    getTechniciansBySpecialty(specialty: string): Promise<TechnicianResponse[]> {
-        throw new Error("Method not implemented.");
-    }
     async createTechnician(request: TechnicianUncheckedCreateInput): Promise<TechnicianResponse> {
         //----> Insert the new technician into the database.
         const technician = await prisma.technician.create({data: request, include: {user: true}});
@@ -55,7 +52,7 @@ class TechnicianService implements ITechnicianService {
         return toTechnicianResponse(technician);
     }
 
-    async getTechnicianBySpecialty(specialty: string): Promise<TechnicianResponse[]> {
+    async getTechniciansBySpecialty(specialty: string): Promise<TechnicianResponse[]> {
         //----> Fetch all technicians.
 
         const technicians = await prisma.technician.findMany({where: {specialty}, include: {user: true}});

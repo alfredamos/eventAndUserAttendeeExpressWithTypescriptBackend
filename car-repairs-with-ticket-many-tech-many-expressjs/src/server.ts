@@ -9,6 +9,7 @@ import authenticationMiddleware from "./middlewares/authenticationMiddleware";
 import userRoute from "./routes/user.route";
 import customerRoute from "./routes/customer.route";
 import ticketRoute from "./routes/ticket.route";
+import technicianRoute from "./routes/technician.route";
 
 dotenv.config({override: true, quiet: true});
 
@@ -42,19 +43,22 @@ app.use(authenticationMiddleware);
 app.use("/api/auth", authRoute);
 
 //----> Customer routes.
-app.use("/api/customers", customerRoute)
+app.use("/api/customers", customerRoute);
+
+//----> Technician routes.
+app.use("/api/technicians", technicianRoute);
 
 //----> Ticket routes.
-app.use("/api/tickets", ticketRoute)
+app.use("/api/tickets", ticketRoute);
 
 //----> User routes.
-app.use("/api/users", userRoute)
+app.use("/api/users", userRoute);
 
 //----> Check for not existing routes.
 app.use(routeNotFoundMiddleware);
 
 //----> Global error handler.
-app.use(errorHandlerMiddleware)
+app.use(errorHandlerMiddleware);
 
 //----> Listening port.
 app.listen(Port, () => console.log(`App is listening on ${Port}...`));

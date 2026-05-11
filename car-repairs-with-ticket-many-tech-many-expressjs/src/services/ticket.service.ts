@@ -20,7 +20,7 @@ class TicketService implements ITicketService {
         await this.getOneTicket(id);
 
         //----> Delete the ticket with the giving id.
-        const deletedTicket = await prisma.ticket.delete({where: {id}});
+        const deletedTicket = await prisma.ticket.delete({where: {id}, include: {customer: {include: {user: true}}}});
 
         //----> Send back response.
         return toTicketResponse(deletedTicket as TicketWithCustomer);
