@@ -40,7 +40,7 @@ model Customer {
 }
 
 model Technician {
-  id         String @id @default(uuid())
+  id        String @id @default(uuid())
   specialty String @db.VarChar(255)
 
   tickets AssignedTicket[]
@@ -59,7 +59,7 @@ model Ticket {
   description String @db.Text
 
   technicians AssignedTicket[]
-  customer    Customer         @relation(fields: [customerId], references: [id])
+  customer    Customer         @relation(fields: [customerId], references: [id], onDelete: Cascade)
   customerId  String
 
   createdAt DateTime @default(now())
@@ -131,4 +131,3 @@ enum UserType {
   Customer
   Technician
 }
-
