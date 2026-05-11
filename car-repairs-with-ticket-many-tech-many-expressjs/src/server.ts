@@ -8,6 +8,7 @@ import authRoute from "./routes/auth.route";
 import authenticationMiddleware from "./middlewares/authenticationMiddleware";
 import userRoute from "./routes/user.route";
 import customerRoute from "./routes/customer.route";
+import ticketRoute from "./routes/ticket.route";
 
 dotenv.config({override: true, quiet: true});
 
@@ -40,7 +41,11 @@ app.use(authenticationMiddleware);
 //----> Auth routes.
 app.use("/api/auth", authRoute);
 
+//----> Customer routes.
 app.use("/api/customers", customerRoute)
+
+//----> Ticket routes.
+app.use("/api/tickets", ticketRoute)
 
 //----> User routes.
 app.use("/api/users", userRoute)

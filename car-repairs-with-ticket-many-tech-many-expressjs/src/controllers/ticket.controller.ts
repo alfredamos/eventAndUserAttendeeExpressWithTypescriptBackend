@@ -1,4 +1,4 @@
-import {request, Request, Response} from "express";
+import {Request, Response} from "express";
 import {ITicketService} from "../services/ITicket.service";
 import {ticketService as ticketServiceProvider} from "../services/ticket.service";
 import {TicketCreate, ticketCreateSchema, TicketEdit, ticketEditSchema} from "../validations/ticket.validation";
@@ -55,7 +55,7 @@ class TicketController {
         const id = request.params.id as string;
 
         //----> Call the service method to fetch the ticket.
-        const fetchedTicket = await this.ticketService.deleteTicketById(id);
+        const fetchedTicket = await this.ticketService.getTicketById(id);
 
         //----> Return the fetched ticket.
         return response.status(StatusCodes.OK).json(fetchedTicket);

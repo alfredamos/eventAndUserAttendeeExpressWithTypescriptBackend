@@ -15,7 +15,7 @@ router.route("/:id")
     .get(ticketController.getTicketById)
     .patch(ticketController.editTicketById);
 
-router.route("/by-customer-id")
+router.route("/by-customer-id/:customerId")
     .get(ticketController.getTicketsByCustomerId)
 
 
