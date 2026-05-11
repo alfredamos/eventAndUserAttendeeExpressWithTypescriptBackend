@@ -1,4 +1,4 @@
-import {request, Request, Response} from "express";
+import {Request, Response} from "express";
 import { technicianService as technicianServiceProvider} from "../services/technician.service";
 import {ITechnicianService} from "../services/ITechnician.service";
 import {Technician} from "../generated/prisma/client";
