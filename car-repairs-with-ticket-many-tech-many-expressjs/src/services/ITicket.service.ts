@@ -7,5 +7,5 @@ export interface ITicketService {
     editTicketById(id: string, request: TicketUncheckedUpdateInput): Promise<TicketResponse>;
     getAllTickets(): Promise<TicketResponse[]>;
     getTicketById(id: string): Promise<TicketResponse>;
-    getTicketByCustomerId(customerId: string): Promise<TicketResponse[]>;
+    getTicketsByCustomerId(customerId: string): Promise<TicketResponse[]>;
 }

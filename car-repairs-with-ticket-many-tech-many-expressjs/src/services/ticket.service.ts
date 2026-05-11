@@ -54,7 +54,7 @@ class TicketService implements ITicketService {
         return toTicketResponse(ticket as TicketWithCustomer);
     }
 
-    async getTicketByCustomerId(customerId: string): Promise<TicketResponse[]> {
+    async getTicketsByCustomerId(customerId: string): Promise<TicketResponse[]> {
         //----> Fetch all tickets with the giving customer id.
         const tickets = await prisma.ticket.findMany({where: {customerId}, include: {customer: {include: {user: true}}}});
 
