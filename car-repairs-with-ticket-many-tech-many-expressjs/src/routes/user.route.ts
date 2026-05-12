@@ -1,14 +1,16 @@
 import { Router } from "express";
-import {idMiddleware} from "../middlewares/idCheckMiddleware";
+import {idValidationMiddleware} from "../middlewares/idValidationCheckMiddleware";
 import {userController} from "../controllers/user.controller";
+import {authorizationMiddleware} from "../middlewares/authorizationMiddleware";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware";
 
 const router = Router();
 
-router.param("id", idMiddleware);
+router.param("id", idValidationMiddleware);
 
 router.route("/:id")
-    .get(userController.getUserById)
-    .delete(userController.deleteUserById);
+    .get(authorizationMiddleware, userController.getUserById)
+    .delete(authenticationMiddleware, userController.deleteUserById);
 
 router.route("/by-email/:email")
     .get(userController.getUserByEmail);

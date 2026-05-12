@@ -1,20 +1,24 @@
 import { Router } from "express";
-import {idMiddleware} from "../middlewares/idCheckMiddleware";
+import {idValidationMiddleware} from "../middlewares/idValidationCheckMiddleware";
 import {customerController} from "../controllers/customer.controller";
+import {userIdValidationMiddleware} from "../middlewares/userIdValidationCheckMiddleware";
+import {authorizationMiddleware} from "../middlewares/authorizationMiddleware";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware";
 
 const router = Router();
 
-router.param("id", idMiddleware);
+router.param("id", idValidationMiddleware);
+router.param("userId", userIdValidationMiddleware);
 
 router.route("/")
-    .get(customerController.getAllCustomers)
+    .get(authorizationMiddleware, customerController.getAllCustomers)
     .post(customerController.createCustomer);
 
 router.route("/change-status/:id")
-    .patch(customerController.changeCustomerStatus);
+    .patch(authenticationMiddleware, customerController.changeCustomerStatus);
 
 router.route("/:id")
-    .delete(customerController.deleteCustomerById)
+    .delete(authorizationMiddleware, customerController.deleteCustomerById)
     .get(customerController.getCustomerById)
     .patch(customerController.editCustomerById);
 
@@ -22,10 +26,10 @@ router.route("/by-user-id/:userId")
     .get(customerController.getCustomerByUserId);
 
 router.route("/all/active")
-    .get(customerController.getActiveCustomers);
+    .get(authorizationMiddleware, customerController.getActiveCustomers);
 
 router.route("/all/inactive")
-    .get(customerController.getInactiveCustomers);
+    .get(authorizationMiddleware, customerController.getInactiveCustomers);
 
 
 export default router;

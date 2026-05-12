@@ -4,7 +4,7 @@ import catchError from 'http-errors';
 import { StatusCodes } from "http-status-codes";
 
 
-export function idMiddleware(req: Request, _res: Response, next: NextFunction){
+export function idValidationMiddleware(req: Request, _res: Response, next: NextFunction){
     const id = req.params?.id as string;
 
     const isValidId = UuidTool.isUuid(id);

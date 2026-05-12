@@ -7,7 +7,7 @@ import catchError from "http-errors";
 function authenticationMiddleware(request: Request, _response: Response, next: NextFunction) {
     //----> Log the incoming request.
     const route = request.originalUrl;
-    console.log(`Incoming request - method : ${request.method} , route : ${route}`);
+    console.log(`Incoming request in authenticator - method : ${request.method} , route : ${route}`);
 
     //----> Check for public routes.
     const hasPublicRoute = isPublicRoute(request);

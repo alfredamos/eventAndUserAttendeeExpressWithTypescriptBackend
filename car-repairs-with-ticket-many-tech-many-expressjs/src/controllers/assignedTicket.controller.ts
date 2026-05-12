@@ -16,7 +16,8 @@ class AssignedTicketController {
 
     changeAssignedTicketStatus = async (request: Request, response: Response) => {
         //----> Get the techId and ticketId from the request body.
-        const {techId, ticketId} = request.body.params;
+        const techId = request.params?.techId as string;
+        const ticketId = request.params?.ticketId as string;
 
         //----> Call the service method to change the status of the ticket.
         const result = await this.assignedTicketService.changeAssignedTicketStatus(techId, ticketId);
@@ -46,7 +47,8 @@ class AssignedTicketController {
 
     deleteAssignedTicketById = async (request: Request, response: Response) => {
         //----> Get the techId and ticketId from the request body.
-        const {techId, ticketId} = request.body.params;
+        const techId = request.params?.techId as string;
+        const ticketId = request.params?.ticketId as string;
 
         //----> Call the service method to delete the assigned-ticket.
         const result = await this.assignedTicketService.deleteAssignedTicketById(techId, ticketId);
@@ -57,7 +59,8 @@ class AssignedTicketController {
 
     editAssignedTicketById = async (request: Request, response: Response) => {
         //----> Get the techId and ticketId from the request body.
-        const {techId, ticketId} = request.body.params;
+        const techId = request.params?.techId as string;
+        const ticketId = request.params?.ticketId as string;
 
         //----> Get the assigned-ticket data from the request body.
         const assignedTicketEdit = request.body as AssignedTicketEdit;
@@ -78,7 +81,8 @@ class AssignedTicketController {
 
     getAssignedTicketById = async (request: Request, response: Response) => {
         //----> Get the techId and ticketId from the request body.
-        const {techId, ticketId} = request.body.params;
+        const techId = request.params?.techId as string;
+        const ticketId = request.params?.ticketId as string;
 
         //----> Call the service method to get the assigned-ticket.
         const result = await this.assignedTicketService.getAssignedTicketById(techId, ticketId);
@@ -89,7 +93,9 @@ class AssignedTicketController {
 
     getAssignedTicketByTechId = async (request: Request, response: Response) => {
         //----> Get the techId from the request body.
-        const {techId} = request.body.params;
+        const techId = request.params?.techId as string;
+
+        console.log("In getAssignedTicketByTechId: ", techId, "")
 
         //----> Call the service method to get tickets by tech-id.
         const result = await this.assignedTicketService.getAssignedTicketsByTechId(techId);
@@ -100,7 +106,7 @@ class AssignedTicketController {
 
     getAssignedTicketByTicketId = async (request: Request, response: Response) => {
         //----> Get the techId from the request body.
-        const {ticketId} = request.body.params;
+        const ticketId = request.params?.ticketId as string;
 
         //----> Call the service method to get tickets by ticket-id.
         const result = await this.assignedTicketService.getAssignedTicketsByTicketId(ticketId);
@@ -117,7 +123,7 @@ class AssignedTicketController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    getCompletedAssignedTickets = async (request: Request, response: Response) => {
+    getCompletedAssignedTickets = async (_request: Request, response: Response) => {
         //----> Call the service method to get all completed assigned tickets.
         const result = await this.assignedTicketService.getCompletedAssignedTicket();
 
@@ -125,7 +131,7 @@ class AssignedTicketController {
         response.status(StatusCodes.OK).json(result);
     }
 
-    getIncompletedAssignedTickets = async (request: Request, response: Response) => {
+    getIncompletedAssignedTickets = async (_request: Request, response: Response) => {
         //----> Call the service method to get all incompleted assigned tickets.
         const result = await this.assignedTicketService.getInCompletedAssignedTicket();
 

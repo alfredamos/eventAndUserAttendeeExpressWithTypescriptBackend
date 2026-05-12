@@ -10,6 +10,7 @@ import userRoute from "./routes/user.route";
 import customerRoute from "./routes/customer.route";
 import ticketRoute from "./routes/ticket.route";
 import technicianRoute from "./routes/technician.route";
+import assignedTicketRoute from "./routes/assignedTicket.route";
 
 dotenv.config({override: true, quiet: true});
 
@@ -38,6 +39,9 @@ app.use(express.json());
 
 //----> Authenticate user.
 app.use(authenticationMiddleware);
+
+//----> Assigned ticket routes.
+app.use("/api/assign-tickets", assignedTicketRoute);
 
 //----> Auth routes.
 app.use("/api/auth", authRoute);
