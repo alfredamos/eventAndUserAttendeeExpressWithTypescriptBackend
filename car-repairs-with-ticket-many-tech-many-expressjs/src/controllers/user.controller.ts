@@ -40,7 +40,6 @@ class UserController {
     }
 
     getAllUsers = async (_request: Request, response: Response)=> {
-        console.log("getAllUsers");
         //----> Call the service method to fetch all users.
         const users = await this.userService.getAllUsers();
 

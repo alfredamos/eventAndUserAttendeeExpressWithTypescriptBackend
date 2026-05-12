@@ -4,6 +4,7 @@ import {customerController} from "../controllers/customer.controller";
 import {userIdValidationMiddleware} from "../middlewares/userIdValidationCheckMiddleware";
 import {authorizationMiddleware} from "../middlewares/authorizationMiddleware";
 import authenticationMiddleware from "../middlewares/authenticationMiddleware";
+import {ownerCheckByUserIdMiddleware} from "../middlewares/ownerCheckByUserIdMiddleware";
 
 const router = Router();
 
@@ -15,7 +16,7 @@ router.route("/")
     .post(customerController.createCustomer);
 
 router.route("/change-status/:id")
-    .patch(authenticationMiddleware, customerController.changeCustomerStatus);
+    .patch(authorizationMiddleware, customerController.changeCustomerStatus);
 
 router.route("/:id")
     .delete(authorizationMiddleware, customerController.deleteCustomerById)
@@ -23,7 +24,7 @@ router.route("/:id")
     .patch(customerController.editCustomerById);
 
 router.route("/by-user-id/:userId")
-    .get(customerController.getCustomerByUserId);
+    .get(ownerCheckByUserIdMiddleware, customerController.getCustomerByUserId);
 
 router.route("/all/active")
     .get(authorizationMiddleware, customerController.getActiveCustomers);

@@ -16,7 +16,7 @@ export function authorizationMiddleware(request: Request, _response: Response, n
     if (!session?.isLoggedIn) throw catchError(StatusCodes.UNAUTHORIZED, "You are not logged in!");
 
     //----> Check for unauthorized routes.
-    if (session?.isAdmin) throw catchError(StatusCodes.FORBIDDEN, "You are not authorized to access this route!");
+    if (!session?.isAdmin) throw catchError(StatusCodes.FORBIDDEN, "You are not authorized to access this route!");
 
     //----> Authorization logic.
     next();

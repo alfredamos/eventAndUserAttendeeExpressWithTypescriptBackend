@@ -4,6 +4,7 @@ import {techIdValidationMiddleware} from "../middlewares/techIdValidationCheckMi
 import {ticketIdValidationMiddleware} from "../middlewares/ticketIdValidationCheckMiddleware";
 import authenticationMiddleware from "../middlewares/authenticationMiddleware";
 import {authorizationMiddleware} from "../middlewares/authorizationMiddleware";
+import {ownerCheckByTechIdMiddleware} from "../middlewares/ownerCheckByTechIdMiddleware";
 
 const router = Router();
 
@@ -15,10 +16,10 @@ router.route("/")
     .post(authorizationMiddleware, assignedTicketController.createAssignedTicket);
 
 router.route("/change-status/:techId/:ticketId")
-    .patch(assignedTicketController.changeAssignedTicketStatus);
+    .patch(ownerCheckByTechIdMiddleware, assignedTicketController.changeAssignedTicketStatus);
 
 router.route("/by-tech-id/:techId")
-    .get(assignedTicketController.getAssignedTicketByTechId);
+    .get(ownerCheckByTechIdMiddleware, assignedTicketController.getAssignedTicketByTechId);
 
 router.route("/by-ticket-id/:ticketId")
     .get(assignedTicketController.getAssignedTicketByTicketId);
@@ -31,7 +32,7 @@ router.route("/all/incompleted")
 
 router.route("/:techId/:ticketId")
     .delete(authorizationMiddleware, assignedTicketController.deleteAssignedTicketById)
-    .get(assignedTicketController.getAssignedTicketById)
-    .patch(assignedTicketController.editAssignedTicketById);
+    .get(ownerCheckByTechIdMiddleware, assignedTicketController.getAssignedTicketById)
+    .patch(ownerCheckByTechIdMiddleware, assignedTicketController.editAssignedTicketById);
 
 export default router;

@@ -7,8 +7,6 @@ import { StatusCodes } from "http-status-codes";
 export function userIdValidationMiddleware(req: Request, _res: Response, next: NextFunction){
     const userId = req.params?.userId as string;
 
-    console.log("In user-id-validator, userId : ", userId);
-
     const isValidId = UuidTool.isUuid(userId);
 
     if (!isValidId){

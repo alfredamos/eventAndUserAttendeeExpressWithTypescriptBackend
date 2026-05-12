@@ -95,8 +95,6 @@ class AssignedTicketController {
         //----> Get the techId from the request body.
         const techId = request.params?.techId as string;
 
-        console.log("In getAssignedTicketByTechId: ", techId, "")
-
         //----> Call the service method to get tickets by tech-id.
         const result = await this.assignedTicketService.getAssignedTicketsByTechId(techId);
 
